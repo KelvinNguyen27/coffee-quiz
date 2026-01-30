@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-start: #f5ebe0;
+  --color-bg-end: #d5bdaf;
+  --color-card: #fffaf5;
+  --color-card-hover: #f5ebe0;
+  --color-option-hover: #ede0d4;
+  --color-primary: #b08968;
+  --color-primary-dark: #7f5539;
+  --color-heading: #3e2723;
+  --color-text: #4e342e;
+  --color-text-secondary: #795548;
+  --color-dot-inactive: #e0d5c7;
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-lato);
+}
+
+@theme inline {
+  --color-background: var(--color-bg-start);
+  --color-foreground: var(--color-text);
+}
+
+body {
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
+  color: var(--color-text);
+  font-family: var(--font-body), sans-serif;
+  min-height: 100vh;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
